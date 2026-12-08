@@ -115,7 +115,7 @@ function track(){
   if(open===tracked)return;
   tracked=open;
   const p=pairs.find(x=>x.id===open);
-  const page={page_location:location.origin+location.pathname+(p?"route/"+p.id:""),page_title:p?`${p.from} → ${p.to} | Migration Lab`:document.title};
+  const page={page_location:location.origin+location.pathname.replace(/index\.html$/,"")+(p?"route/"+p.id:""),page_title:p?`${p.from} → ${p.to} | Migration Lab`:document.title};
   gtag("set",page);
   gtag("event","page_view",page);
 }
