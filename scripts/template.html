@@ -5,6 +5,14 @@
 <meta name="author" content="Hussein Alrubaye">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Migration Lab — the API for switching APIs</title>
+<!-- Google Analytics (same property as the SMILE lab website). Search terms in the URL are not sent as the page address. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LLNHS5DT91"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag("js",new Date());
+gtag("config","G-LLNHS5DT91",{page_location:location.origin+location.pathname});
+</script>
 <style>
 :root{--bg:#0b1020;--panel:#131a30;--line:#273255;--ink:#e8ecf8;--dim:#93a0c4;--from:#ff8a7a;--to:#5ee6a8;--acc:#8ab4ff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 @media (prefers-color-scheme:light){:root{--bg:#f5f7fc;--panel:#fff;--line:#d8deee;--ink:#151c33;--dim:#56618a;--from:#b83222;--to:#08744a;--acc:#2456c9}}
@@ -51,7 +59,7 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;font-si
 <label class="req"><span class="verb">GET</span><span>/migrate?q=</span><input id="q" type="search" placeholder="library or method" autocomplete="off" aria-label="Search libraries and methods"></label>
 <div class="chips" id="chips"></div>
 <main id="out" aria-live="polite"></main>
-<footer><span id="stats"></span> Data snapshot from March 2021. <strong>Main author: Hussein Alrubaye.</strong> Research by Hussein Alrubaye, Mohamed Wiem Mkaouer and Ali Ouni (ICPC 2019). Hosted by the SMILE lab. Code: <a href="https://github.com/smilevo/migrationlab/blob/main/LICENSE">MIT</a>. Data: <a href="https://github.com/smilevo/migrationlab/blob/main/LICENSE-DATA.md">CC BY 4.0</a>. <a href="data.json" download>Download the data (JSON)</a>.</footer>
+<footer><span id="stats"></span> Data snapshot from March 2021. <strong>Main author: Hussein Alrubaye.</strong> Research by Hussein Alrubaye, Mohamed Wiem Mkaouer and Ali Ouni (ICPC 2019). Hosted by the SMILE lab. Code: <a href="https://github.com/smilevo/migrationlab/blob/main/LICENSE">MIT</a>. Data: <a href="https://github.com/smilevo/migrationlab/blob/main/LICENSE-DATA.md">CC BY 4.0</a>. <a href="data.json" download>Download the data (JSON)</a>. This site uses Google Analytics.</footer>
 </div>
 <script>
 // Filled in by build.py from the project database.
@@ -99,7 +107,9 @@ function detail(p,words){
   }
 }
 // Shareable links that work on GitHub Pages without a server.
-function save(){const s=new URLSearchParams();if(q.value)s.set("q",q.value);if(open)s.set("route",open);history.replaceState(null,"","#"+s)}
+let timer;
+function save(){clearTimeout(timer);timer=setTimeout(writeHash,1000)}
+function writeHash(){const s=new URLSearchParams();if(q.value)s.set("q",q.value);if(open)s.set("route",open);history.replaceState(null,"","#"+s)}
 function load(){const s=new URLSearchParams(location.hash.slice(1));q.value=s.get("q")||"";open=s.get("route")}
 for(const term of ["mockito","verify","slf4j","thenReturn"]){const b=el("button",null,term);b.onclick=()=>{q.value=term;open=null;const first=pairs.find(p=>found(p,[term.toLowerCase()]));open=first&&first.id;save();render()};$("#chips").append(b)}
 $("#stats").textContent=`${pairs.length} library pairs, ${pairs.reduce((n,p)=>n+p.maps.length,0)} validated method mappings.`;
