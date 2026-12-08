@@ -109,13 +109,24 @@ function detail(p,words){
 // Shareable links that work on GitHub Pages without a server.
 let timer;
 function save(){clearTimeout(timer);timer=setTimeout(writeHash,1000)}
-function writeHash(){const s=new URLSearchParams();if(q.value)s.set("q",q.value);if(open)s.set("route",open);history.replaceState(null,"","#"+s)}
+// The site is one HTML file, so each opened route is reported as its own page view.
+let tracked=null;
+function track(){
+  if(open===tracked)return;
+  tracked=open;
+  const p=pairs.find(x=>x.id===open);
+  const page={page_location:location.origin+location.pathname+(p?"route/"+p.id:""),page_title:p?`${p.from} → ${p.to} | Migration Lab`:document.title};
+  gtag("set",page);
+  gtag("event","page_view",page);
+}
+function writeHash(){track();const s=new URLSearchParams();if(q.value)s.set("q",q.value);if(open)s.set("route",open);history.replaceState(null,"","#"+s)}
 function load(){const s=new URLSearchParams(location.hash.slice(1));q.value=s.get("q")||"";open=s.get("route")}
 for(const term of ["mockito","verify","slf4j","thenReturn"]){const b=el("button",null,term);b.onclick=()=>{q.value=term;open=null;const first=pairs.find(p=>found(p,[term.toLowerCase()]));open=first&&first.id;save();render()};$("#chips").append(b)}
 $("#stats").textContent=`${pairs.length} library pairs, ${pairs.reduce((n,p)=>n+p.maps.length,0)} validated method mappings.`;
 q.oninput=()=>{save();render()};
-addEventListener("hashchange",()=>{load();render()});
-load();if(!location.hash)open="easymock-mockito";render();
+addEventListener("hashchange",()=>{load();render();track()});
+load();if(open)track();
+if(!location.hash){open=tracked="easymock-mockito"}render();
 </script>
 </body>
 </html>
