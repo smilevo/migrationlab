@@ -6,7 +6,8 @@ Hussein Alrubaye is the main author of all the work in this project. This
 notice, including his name, must be kept in all copies or substantial portions.
 
 This license covers the software in this repository. The data (data.json, also
-embedded in index.html) is covered by LICENSE-DATA.md.
+embedded in the pages, and downloads/) is covered by LICENSE-DATA.md.
+The photographs in images/ are not covered by either license.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

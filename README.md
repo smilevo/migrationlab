@@ -8,6 +8,9 @@ Site: https://smilevo.github.io/migrationlab/
 - 10 library pairs and 281 validated method mappings, from a March 2021 database snapshot
 - Static site: `index.html` works without a server; `data.json` is the same data
 
+## Pages
+Search, Library Level, Method Level (Qualitative Analysis, Web Services), Tools, Publications, About.
+
 ## Credits
 Hussein Alrubaye (main author). Research paper co-authors: Mohamed Wiem Mkaouer and Ali Ouni.
 Hosted by the SMILE lab.
@@ -28,5 +31,5 @@ Code: [MIT](LICENSE). Data: [CC BY 4.0](LICENSE-DATA.md). Both require crediting
 ```
 
 ## Rebuild
-`python3 scripts/load.py dump.sql fm.sqlite && python3 scripts/build.py fm.sqlite scripts/template.html .`
+`python3 scripts/load.py dump.sql fm.sqlite && python3 scripts/build.py fm.sqlite scripts/template.html . && python3 scripts/pages.py fm.sqlite scripts/template.html .`
 The database dump is not part of this repository: it contains developer information.

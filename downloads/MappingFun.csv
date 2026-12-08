@@ -1,0 +1,51 @@
+log4j:log4j:xxx,org.slf4j:slf4j-api:xxx,"public abstract org.apache.log4j.Logger getLogger(java.lang.String);
+","public org.slf4j.Logger getLogger(java.lang.String);
+",CP
+log4j:log4j:xxx,org.slf4j:slf4j-api:xxx,"public org.apache.log4j.Logger getLogger(java.lang.String);
+","public org.slf4j.Logger getLogger(java.lang.String);
+",CP
+log4j:log4j:xxx,org.slf4j:slf4j-api:xxx,"public org.apache.log4j.Logger getRootLogger();
+","public org.slf4j.Logger getLogger(java.lang.String);
+",CP
+log4j:log4j:xxx,org.slf4j:slf4j-api:xxx,"public void debug(java.lang.Object);
+","public abstract void debug(java.lang.String, java.lang.Object);
+",CP
+log4j:log4j:xxx,org.slf4j:slf4j-api:xxx,"public void error(java.lang.Object, java.lang.Throwable);
+","public abstract void error(java.lang.String, java.lang.Object, java.lang.Object);
+",CP
+log4j:log4j:xxx,org.slf4j:slf4j-api:xxx,"public void fatal(java.lang.Object);
+","public abstract void error(java.lang.String, java.lang.Object);
+",CP
+log4j:log4j:xxx,org.slf4j:slf4j-api:xxx,"public void fatal(java.lang.Object, java.lang.Throwable);
+","public abstract void error(java.lang.String, java.lang.Object);
+",CP
+log4j:log4j:xxx,org.slf4j:slf4j-api:xxx,"public void info(java.lang.Object);
+","public abstract void info(java.lang.String);
+",CP
+log4j:log4j:xxx,org.slf4j:slf4j-api:xxx,"public void info(java.lang.Object);
+","public abstract void info(java.lang.String, java.lang.Object);
+",CP
+log4j:log4j:xxx,org.slf4j:slf4j-api:xxx,"public void warn(java.lang.Object);
+","public abstract void warn(java.lang.String);
+",CP
+log4j:log4j:xxx,org.slf4j:slf4j-api:xxx,"public void warn(java.lang.Object);
+","public abstract void warn(java.lang.String, java.lang.Object);
+",CP
+log4j:log4j:xxx,org.slf4j:slf4j-api:xxx,"public void warn(java.lang.Object);
+","public abstract void warn(org.slf4j.Marker, java.lang.String, java.lang.Object, java.lang.Object);
+",CP
+log4j:log4j:xxx,org.slf4j:slf4j-api:xxx,"public org.apache.log4j.Logger getLogger(java.lang.String);
+","public org.slf4j.Logger getLogger(java.lang.String);
+",Substitution
+log4j:log4j:xxx,org.slf4j:slf4j-api:xxx,"public void debug(java.lang.Object);
+","public abstract void debug(java.lang.String, java.lang.Object);
+",Substitution
+log4j:log4j:xxx,org.slf4j:slf4j-api:xxx,"public void fatal(java.lang.Object, java.lang.Throwable);
+","public abstract void error(java.lang.String, java.lang.Object);
+",Substitution
+log4j:log4j:xxx,org.slf4j:slf4j-api:xxx,"public void info(java.lang.Object);
+","public abstract void info(java.lang.String);
+",Substitution
+log4j:log4j:xxx,org.slf4j:slf4j-api:xxx,"public void warn(java.lang.Object);
+","public abstract void warn(java.lang.String);
+",Substitution

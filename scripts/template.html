@@ -49,11 +49,17 @@ h2{font:600 13px var(--mono);color:var(--dim);margin:32px 0 10px}
 .empty{padding:18px;color:var(--dim)}
 @media (max-width:560px){.route{grid-template-columns:1fr;gap:6px}.lib:last-child{text-align:left}.wire{margin:0;text-align:left}}
 footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--dim)}
+nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px;font:13px var(--mono)}
+nav a,nav summary{display:block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;cursor:pointer;list-style:none}
+nav a:hover,nav summary:hover,nav [aria-current=page],nav .here>summary{border-color:var(--acc);color:var(--acc)}
+nav details{position:relative}
+nav details div{position:absolute;z-index:2;top:calc(100% + 4px);left:0;display:grid;gap:4px;white-space:nowrap}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><div><b>migration.lab</b>/v2</div><div><span class="ok">● 200 OK</span></div></header>
+<!--NAV-->
 <h1>The API for <span>switching APIs</span></h1>
 <p class="lead">Look up how developers replaced one Java library with another, method by method. Mappings come from migrations mined from open source Java projects, with links to real commits.</p>
 <label class="req"><span class="verb">GET</span><span>/migrate?q=</span><input id="q" type="search" placeholder="library or method" autocomplete="off" aria-label="Search libraries and methods"></label>
