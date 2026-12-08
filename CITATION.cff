@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please credit Hussein Alrubaye, the main author, and cite the paper below."
+title: "Migration Lab"
+authors:
+  - family-names: Alrubaye
+    given-names: Hussein
+preferred-citation:
+  type: conference-paper
+  title: "On the use of information retrieval to automate the detection of third-party java library migration at the method level"
+  authors:
+    - {family-names: Alrubaye, given-names: Hussein}
+    - {family-names: Mkaouer, given-names: Mohamed Wiem}
+    - {family-names: Ouni, given-names: Ali}
+  collection-title: "2019 IEEE/ACM 27th International Conference on Program Comprehension (ICPC)"
+  year: 2019
+  start: 347
+  end: 357
