@@ -49,7 +49,7 @@ def page(fn,title,body):
 ''')
 
 def card(h,p,link,label,dl=True):
-    return f'<div class="panel"><h3>{h}</h3><p>{p}</p><a href="{link}"{" download" if dl else ""}>{label}</a></div>'
+    return f'<div class="panel"><img class="photo" src="images/igor.jpg" alt="Igor Khokhlov"><h3>{h}</h3><p>{p}</p><a href="{link}"{" download" if dl else ""}>{label}</a></div>'
 def rows(f):
     import csv
     return f"{sum(1 for _ in csv.reader(open(f'{out}/downloads/{f}',errors='replace'))):,} rows"
@@ -113,8 +113,8 @@ const h=new URLSearchParams(location.hash.slice(1)).get("rule");if(rules.some(r=
 </script>''')
 
 page("webservices.html","Web Services",'''<p class="lead">The original project offered a web service that used a machine learning model to recommend method mappings between two third-party libraries.</p>
-<div class="panel"><h3>No longer running</h3><p>It was hosted on Azure Machine Learning Studio (classic), which Microsoft <a href="https://learn.microsoft.com/en-us/lifecycle/products/machine-learning-studio-classic">retired on 31 August 2024</a>. For the validated mappings as data, use <a href="data.json">data.json</a>.</p></div>
-<div class="panel"><h3>How it worked</h3><p>Alrubaye, Hussein, Mohamed Wiem Mkaouer, Igor Khokhlov, Leon Reznik, Ali Ouni and Jason Mcgoff. <a href="https://arxiv.org/abs/1906.02882">Learning to Recommend Third-Party Library Migration Opportunities at the API Level</a>. arXiv:1906.02882 (2019).</p></div>
+<div class="panel"><img class="photo" src="images/leon.jpg" alt="Leon Reznik"><h3>No longer running</h3><p>It was hosted on Azure Machine Learning Studio (classic), which Microsoft <a href="https://learn.microsoft.com/en-us/lifecycle/products/machine-learning-studio-classic">retired on 31 August 2024</a>. For the validated mappings as data, use <a href="data.json">data.json</a>.</p></div>
+<div class="panel"><img class="photo" src="images/ali.jpg" alt="Ali Ouni"><h3>How it worked</h3><p>Alrubaye, Hussein, Mohamed Wiem Mkaouer, Igor Khokhlov, Leon Reznik, Ali Ouni and Jason Mcgoff. <a href="https://arxiv.org/abs/1906.02882">Learning to Recommend Third-Party Library Migration Opportunities at the API Level</a>. arXiv:1906.02882 (2019).</p></div>
 <h2>Example request body (historical)</h2>
 <pre class="panel">{"1": "-0.128588263976007", "2": "-0.104045408999844", "3": "-0.430050832298203",
  "4": "1.14199276067661", "5": "-0.768614737483865", "6": "-0.844111521518547",
